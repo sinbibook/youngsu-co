@@ -1,0 +1,57 @@
+/* ============================================================
+   Theme CSS — t-template-E2
+   원본 기준: gjyeoul.co.kr (보조: xn--hg3bi2hoqarkh3m1yyzud.kr)
+
+   standalone 페이지는 원본 CSS 값을 그대로 사용한다.
+   백오피스 preview 에서 theme customFields 를 적용할 때 참조할 기본 토큰만 둔다.
+
+   토큰은 5개다. 값은 **하나씩만** 둔다 — 폴백 체인을 토큰에 넣으면
+   백오피스가 값을 교체할 때 지저분해진다. 폴백은 사용처에서 붙인다.
+     예) font-family: var(--font-ko-main), 'Malgun Gothic', dotum, sans-serif;
+
+   ── 색상 원칙 ─────────────────────────────────────────────
+   원본 CSS 는 사실상 모노톤이다. 유채색은 표 상단선의 #f89725 한 곳뿐이었고
+   그마저 --color-secondary 로 바꿔 **유채색 0** 으로 맞췄다.
+
+   토큰은 "면과 강조 요소"만 잡는다. 본문·보조 글자색(#333 / #666 / #999)과
+   테두리(#ddd 계열)는 무채색 계조라 하드코딩으로 남긴다.
+   백오피스가 --color-secondary 를 유채색으로 바꿔도 본문 가독성이 흔들리지 않게 하려는 것이다.
+     · --color-secondary → 배경(푸터·aside), 대제목, 예약 버튼, 표 상단선
+     · #333(고정)        → 본문 기본 글자, 헤더 스크롤 상태 글자, 표 강조
+
+   ── 서체 원칙 ─────────────────────────────────────────────
+   토큰 3개로 본문·제목을 덮는다.
+   원본은 영문 세리프를 둘로 나눠 썼다 — 히어로 88px 은 ZCOOL XiaoWei, 대제목 47px 은 Lora.
+   히어로가 사이트에서 가장 큰 텍스트이자 원본 아이덴티티라, 토큰 값을 ZCOOL XiaoWei 로 맞추고
+   Lora 를 걷어냈다. 이제 영문 자리가 모두 --font-en-main 하나를 따라간다.
+   백오피스가 theme.font 로 이 토큰을 바꾸면 히어로까지 함께 바뀐다.
+
+   장식 서체는 Great Vibes 하나만 하드코딩으로 남긴다 — 필기체라 대제목과 역할이 겹치지 않는다.
+     · Great Vibes — 배너 소제목(.main_bar_bnr / .about_img_bnr 의 .txt strong)
+   ============================================================ */
+
+/* ZCOOL XiaoWei — 영문 대제목 전반. 원본이 히어로(88px)에 쓰던 서체다.
+   Open Sans    — 영문 우선 본문/메뉴/버튼 (한글은 Noto Sans KR 로 폴백)
+   Noto Sans KR — 본문 한글 기본. 원본은 fonts.gstatic.com 구버전 경로를 직접 참조했으나
+                  404 + CORS 오류라 CSS API 로 대체했다.
+   Great Vibes  — 원본 고유 장식 서체 (배너 소제목).
+
+   ⚠️ 원본 style.css 의 .ff_noto_serif / .ff_notokr 는 'Noto Serif KR' 을 지정하지만
+      원본 어느 CSS 도 그 서체를 로드하지 않는다(원본 사이트에서도 폴백 렌더).
+      로드하지 않는 서체를 늘리지 않고 --font-ko-main 으로 정리했다. */
+@import url('https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Open+Sans:wght@400;600;700&family=Noto+Sans+KR:wght@100;300;400;500;700;900&family=Great+Vibes&display=swap');
+
+:root {
+  /* 섹션 배경 — .sub_reserve 배경, 표 헤더 셀, 지도 로드 전 자리 */
+  --color-primary: #fafafa;
+  /* 브랜드 포인트 — 푸터·aside 배경, 대제목, 예약 버튼, 표 상단선, 로고 텍스트 */
+  --color-secondary: #333;
+
+  /* 영문 대제목 — 히어로(.visual_txt strong), .title_box h3, .about_fixed_bnr strong,
+     room 의 .view_img_bnr .txt strong */
+  --font-en-main: 'ZCOOL XiaoWei';
+  /* 한글 기본 — reset.css 전역 font-family + 한글 강조(객실명, 시설 제목) */
+  --font-ko-main: 'Noto Sans KR';
+  /* 영문 우선 본문 스택 — 메뉴, 버튼, 푸터 dt, 히어로 eyebrow */
+  --font-ko-sub: 'Open Sans';
+}
